@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi người đặc biệt ❤️</title>
+    <!-- Nhúng font Fuzzy Bubbles từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: "Fuzzy Bubbles", cursive;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #FFC0CB;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sticker {
+            width: 240px;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            object-fit: contain;
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 36px;
+            margin: 0 0 35px 0;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        button {
+            padding: 14px 42px;
+            font-size: 22px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #db92a6;
+            color: #2b1d1d;
+        }
+
+        #yesBtn:hover {
+            background-color: #d17f96;
+            transform: scale(1.05);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        #noBtn {
+            background-color: #f7eef0;
+            color: #2b1d1d;
+        }
+
+        #noBtn:hover {
+            background-color: #efe2e5;
+        }
+
+        /* Hiệu ứng tim bay */
+        .heart {
+            position: fixed;
+            bottom: -40px;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.3);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="sticker" class="sticker" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDlwOXoxdzFnNm56YmE1MDczdWg1OHJid2tycGo0M2Vzc2tib2wwOSZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/UMon0fuimoAN9ueUNP/giphy.gif" alt="Sticker dễ thương">
+        <h1 id="question">Trần Thị Mai Chi, liệu bạn có đồng ý là ngừi iu tui hogg?👉👈</h1>
+        <div class="buttons">
+            <button id="yesBtn">Cóooo😍</button>
+            <button id="noBtn">Đéo🖕</button>
+        </div>
+    </div>
+
+    <script>
+        const question = document.getElementById('question');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const sticker = document.getElementById('sticker');
+
+        // Danh sách câu hỏi & GIF đổi theo từng lần bấm No (thay LINK_GIF_... bằng link GIF bạn muốn)
+        const noStages = [
+            {
+                text: 'Ụa bạn bấm lộn đúng hog, nút có ở kia cơ mà ',
+                gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHpzdHpocjFrZmtmeng5aXo2MGdobHJrNHc4MWMzb2dwcHc3MXY1biZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/e5Sm1mk2alacB3DuFZ/giphy.gif'
+            },
+            {
+                text: 'Ý là nút có ở kia á🥺 ',
+                gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmUxeDhjd2lhaHQxZHl1dW12ZnZhcDkxZ3BtcTNsdTdhenk4Z3kyZyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/uWzRXTQRoQzxDO9W0p/giphy.gif'
+            },
+            {
+                text: 'Ơooo kìaaaaaa😭😭 ',
+                gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHBtNDVvN3R4cTQxdmFwbWxheG14NnJqMDQyaXhqdmhkMWs3MnVkcCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/QlQdLBS70XJcZY1fLF/giphy.gif'
+            },
+            {
+                text: 'Cơ hội cuối cùng để chọn có nè😠 ',
+                gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHE0NmhkcGl0NzRuYjdodTdodnA5ejF0OGhtNXVjenZ3Ym14NHh6dCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/dccG5WQVesjfiJpk65/giphy.gif'
+            }
+        ];
+        let noClickCount = 0;
+
+        // Hàm tạo một trái tim bay lên
+        const heartIcons = ['❤️', '💖', '💕', '💗', '💓'];
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 18) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        let heartInterval = setInterval(createHeart, 600);
+
+        // Cấu hình GIF ăn mừng khi bấm Yes
+        const yesGif = 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2hpajJ6eXZkM3l2cDNpbnFudHE0cXFmdm56c3k5d3FpczZqc2N4OCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/1tiwQhwReXrSQ66wsB/giphy.gif';
+
+        // Xử lý khi bấm nút Yes
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = 'Yeeeeeee, iuuuuu mchiiii😍😍 ';
+            if (yesGif && !yesGif.startsWith('LINK_GIF_')) {
+                sticker.src = yesGif;
+            }
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'none';
+            clearInterval(heartInterval);
+            heartInterval = setInterval(createHeart, 150);
+        });
+
+        // Hàm kiểm tra hai hình chữ nhật có chồng lấn nhau không (kèm khoảng đệm gap)
+        function isOverlapping(rect1, rect2, gap = 16) {
+            return !(
+                rect1.right + gap < rect2.left ||
+                rect1.left - gap > rect2.right ||
+                rect1.bottom + gap < rect2.top ||
+                rect1.top - gap > rect2.bottom
+            );
+        }
+
+        // Di chuyển nút No trong màn hình và né câu hỏi, nút Yes, sticker
+        const moveNoButton = () => {
+            const padding = 20;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
+            const maxY = Math.max(padding, window.innerHeight - btnHeight - padding);
+
+            const protectedAreas = [
+                question.getBoundingClientRect(),
+                yesBtn.getBoundingClientRect(),
+                sticker.getBoundingClientRect()
+            ];
+
+            let x = padding;
+            let y = padding;
+            let foundValidSpot = false;
+
+            for (let i = 0; i < 100; i++) {
+                const candidateX = Math.max(padding, Math.random() * maxX);
+                const candidateY = Math.max(padding, Math.random() * maxY);
+                const candidateRect = {
+                    left: candidateX,
+                    top: candidateY,
+                    right: candidateX + btnWidth,
+                    bottom: candidateY + btnHeight
+                };
+
+                const hasOverlap = protectedAreas.some(area => isOverlapping(candidateRect, area, 16));
+                if (!hasOverlap) {
+                    x = candidateX;
+                    y = candidateY;
+                    foundValidSpot = true;
+                    break;
+                }
+            }
+
+            if (!foundValidSpot) {
+                x = padding;
+                y = maxY;
+            }
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.zIndex = '10';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        };
+
+        // Xử lý khi bấm No: đến lần thứ 5 thì xóa nút No và phóng to nút Yes
+        noBtn.addEventListener('click', () => {
+            noClickCount++;
+
+            if (noClickCount >= 5) {
+                question.innerHTML = 'Thoi được rùi, giờ thì bạn có đồng ý làm ngừi iu tui hem😳 ';
+                sticker.src = 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmlsbzZpZ3c2YmR2c3piM3g4bngxdzRjaGxvZmNidm8xOW1taTQ0cyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/m0oPtEAQyLVeGVnmT6/giphy.gif';
+                noBtn.style.display = 'none';
+                yesBtn.style.transform = 'scale(1.6)';
+                yesBtn.style.marginTop = '20px';
+                return;
+            }
+
+            const stage = noStages[(noClickCount - 1) % noStages.length];
+            question.innerHTML = stage.text;
+            if (stage.gif && !stage.gif.startsWith('LINK_GIF_')) {
+                sticker.src = stage.gif;
+            }
+
+            // Đợi layout cập nhật rồi mới tính vị trí tránh đè
+            requestAnimationFrame(moveNoButton);
+        });
+    </script>
+
+</body>
+</html>
