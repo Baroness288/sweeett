@@ -258,26 +258,6 @@
                 sticker.src = stage.gif;
             }
 
-        // Gom tất cả link GIF hợp lệ (bỏ qua placeholder LINK_GIF_...)
-        const gifsToPreload = [
-            sticker.src,
-            yesGif,
-            finalGif, // Nếu bạn có dùng biến finalGif cho lần bấm No thứ 5
-            ...noStages.map(stage => stage.gif)
-        ].filter(url => url && !url.startsWith('LINK_GIF_'));
-
-        // Lưu lại các đối tượng Image để trình duyệt giữ cache, tránh bị thu hồi
-        const preloadedImages = [...new Set(gifsToPreload)].map(url => {
-            const img = new Image();
-            img.decoding = 'async';
-            img.src = url;
-            // Decode sớm nếu trình duyệt hỗ trợ để lúc đổi khung không bị giật
-            if (img.decode) {
-                img.decode().catch(() => {});
-            }
-            return img;
-        });
-
             // Đợi layout cập nhật rồi mới tính vị trí tránh đè
             requestAnimationFrame(moveNoButton);
         });
